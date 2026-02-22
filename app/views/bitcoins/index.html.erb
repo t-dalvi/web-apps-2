@@ -1,24 +1,244 @@
-<%
-  bitcoin = 1.0
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
 
-  # connect to the Blockchain.com Exchange Rates API
-  # DON'T CHANGE THIS CODE
-  # ----------------------
-  require "net/http"
-  require "json"
-  url = "https://blockchain.info/ticker"
-  uri = URI(url)
-  response = Net::HTTP.get(uri)
-  bitcoin_data = JSON.parse(response)
-  # ----------------------
+  body {
+    background-color: #020205;
+    background-image: 
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    color: #00ff41; /* Classic Matrix Green */
+    font-family: 'Share Tech Mono', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
 
-  # using the API, extract current rate of bitcoin in USD
-  usd_rate = bitcoin_data["USD"]["last"]
+  .hud-container {
+    background: rgba(0, 20, 0, 0.9);
+    border: 2px solid #00ff41;
+    box-shadow: 0 0 20px #00ff41, inset 0 0 10px #00ff41;
+    padding: 3rem;
+    border-radius: 5px;
+    position: relative;
+    max-width: 600px;
+    width: 90%;
+    clip-path: polygon(0 5%, 5% 0, 95% 0, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0 95%);
+    animation: glitch-border 5s infinite;
+  }
 
-  # calculate value in USD of user's bitcoin
-  usd_value = usd_rate * bitcoin
-%>
+  @keyframes glitch-border {
+    0%, 100% { border-color: #00ff41; box-shadow: 0 0 20px #00ff41; }
+    98% { border-color: #00ff41; }
+    99% { border-color: #ff00ff; box-shadow: 0 0 30px #ff00ff; }
+  }
 
-<p>You have <%= bitcoin %> Bitcoin.</p>
-<p>1 Bitcoin is valued at $<%= usd_rate %> USD.</p>
-<p>Your Bitcoin is worth $<%= usd_value %>.</p>
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
+  }
+
+  .bitcoin-scanner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 255, 65, 0.1) 50%, transparent 100%);
+    background-size: 100% 200%;
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scan {
+    0% { background-position: 0 -100%; }
+    100% { background-position: 0 100%; }
+  }
+
+  .data-field {
+    border-left: 4px solid #00ff41;
+    padding-left: 20px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .label {
+    font-size: 0.8rem;
+    color: #ff00ff; /* Cyberpunk Pink */
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: block;
+  }
+
+  .bitcoin-logo-3d {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: #f7931a;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: serif;
+    font-size: 50px;
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 0 30px #f7931a;
+    animation: rotate3d 4s linear infinite;
+  }
+
+  @keyframes rotate3d {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+  }
+
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+  }
+
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim2 2s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% { clip: rect(44px, 9999px, 56px, 0); }
+    20% { clip: rect(12px, 9999px, 90px, 0); }
+    /* ... more keyframes ... */
+    100% { clip: rect(87px, 9999px, 12px, 0); }
+  }
+
+  @keyframes glitch-anim2 {
+    0% { clip: rect(12px, 9999px, 90px, 0); }
+    100% { clip: rect(44px, 9999px, 56px, 0); }
+  }
+
+  .status-line {
+    border-top: 1px solid #00ff41;
+    margin-top: 30px;
+    padding-top: 10px;
+    font-size: 0.7rem;
+    opacity: 0.7;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Form Styling */
+  form {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  input[type="text"] {
+    background: rgba(0, 40, 0, 0.5);
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 10px 15px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2rem;
+    outline: none;
+    box-shadow: inset 0 0 5px #00ff41;
+    width: 150px;
+    transition: all 0.3s;
+  }
+
+  input[type="text"]:focus {
+    box-shadow: 0 0 15px #00ff41, inset 0 0 10px #00ff41;
+    background: rgba(0, 60, 0, 0.7);
+  }
+
+  button {
+    background: #00ff41;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: all 0.2s;
+  }
+
+  button:hover {
+    background: #ff00ff;
+    box-shadow: 0 0 20px #ff00ff;
+    transform: translateY(-2px);
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+</style>
+
+<div class="hud-container">
+  <div class="bitcoin-scanner"></div>
+  
+  <div class="bitcoin-logo-3d">₿</div>
+  
+  <h1>BITCOIN.CORE</h1>
+
+  <form action="/bitcoins">
+    <input type="text" name="amount" value="<%= @bitcoin %>" placeholder="0.00" autocomplete="off">
+    <button type="submit">SYNCHRONIZE</button>
+  </form>
+
+  <div class="data-field">
+    <span class="label">WALLET ASSETS</span>
+    <span class="value"><%= @bitcoin %> <span style="font-size: 1rem">BTC</span></span>
+  </div>
+
+  <div class="data-field">
+    <span class="label">MARKET INDEX [USD]</span>
+    <span class="value">$<%= number_with_delimiter(@usd_rate) %></span>
+  </div>
+
+  <div class="data-field" style="border-color: #ff00ff; box-shadow: -5px 0 10px rgba(255, 0, 255, 0.2);">
+    <span class="label" style="color: #00ffff;">LIQUIDATION VALUE</span>
+    <span class="value" style="color: #fff; text-shadow: 0 0 10px #00ffff;">$<%= number_with_delimiter(@usd_value.round(2)) %></span>
+  </div>
+
+  <div class="status-line">
+    <span>SYSTEM: ONLINE</span>
+    <span>ENCRYPTION: AES-256</span>
+    <span>LOC: BLOCKCHAIN_NET</span>
+  </div>
+</div>
