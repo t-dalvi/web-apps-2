@@ -1,9 +1,29 @@
-<div class="row">
+<div class="crm-container" style="max-width: 700px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+    <div style="font-size: 24px; font-weight: 700;">Network Activity</div>
+    <a href="/posts/new" class="btn-primary" style="padding: 10px 20px; font-size: 14px;">+ Share Update</a>
+  </div>
+
   <% for post in @posts %>
-    <div class="col-3">
-      <h4><%= post["author"] %></h4>
-      <img class="img-fluid" src="<%= post["image"] %>" class="w-full">
-      <p><%= post["body"] %></p>
+    <div style="background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: 16px; margin-bottom: 24px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+      <div style="padding: 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--crm-border);">
+        <div style="width: 32px; height: 32px; background: var(--crm-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;"><%= post["author"][0] if post["author"] %></div>
+        <span style="font-weight: 600; font-size: 15px;"><%= post["author"] %></span>
+      </div>
+      
+      <% if post["image"].present? %>
+        <img src="<%= post["image"] %>" style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: #000;" alt="Post content">
+      <% end %>
+
+      <div style="padding: 16px; font-size: 15px; line-height: 1.5;">
+        <%= post["body"] %>
+      </div>
+
+      <div style="padding: 12px 16px; border-top: 1px solid var(--crm-border); display: flex; gap: 16px; color: var(--crm-text-dim); font-size: 13px;">
+        <span>💬 Comment</span>
+        <span>⚡ Insight</span>
+        <span style="margin-left: auto;">Pinned</span>
+      </div>
     </div>
   <% end %>
 </div>

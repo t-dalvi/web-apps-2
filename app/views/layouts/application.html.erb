@@ -7,9 +7,97 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag "application" %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --crm-primary: #6366f1;
+        --crm-bg: #0f172a;
+        --crm-card: #1e293b;
+        --crm-text: #f1f5f9;
+        --crm-text-dim: #94a3b8;
+        --crm-border: #334155;
+        --crm-accent: #10b981;
+      }
+
+      body {
+        background-color: var(--crm-bg);
+        color: var(--crm-text);
+        font-family: 'Inter', -apple-system, sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+
+      .crm-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .badge {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--crm-accent);
+        padding: 4px 8px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      input[type="text"], input[type="email"], select, textarea {
+        background: var(--crm-card);
+        border: 1px solid var(--crm-border);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: var(--crm-text);
+        font-family: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 6px;
+        transition: border-color 0.2s;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--crm-primary);
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--crm-text-dim);
+      }
+
+      .btn-primary {
+        background: var(--crm-primary);
+        color: white;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+        transition: all 0.2s;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+      }
+    </style>
   </head>
 
   <body>
+    <div style="background: var(--crm-card); border-bottom: 1px solid var(--crm-border); padding: 12px 0;">
+      <div class="crm-container" style="margin: 0 auto; display: flex; gap: 32px; align-items: center;">
+        <div style="font-weight: 800; font-size: 20px; color: var(--crm-primary);">NetworkCRM</div>
+        <a href="/companies" style="color: var(--crm-text-dim); text-decoration: none; font-size: 14px; font-weight: 600;">Companies</a>
+        <a href="/posts" style="color: var(--crm-text-dim); text-decoration: none; font-size: 14px; font-weight: 600;">Feed</a>
+      </div>
+    </div>
     <%= yield %>
   </body>
 </html>

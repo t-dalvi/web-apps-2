@@ -1,20 +1,39 @@
-<!-- Company details page -->
+<div class="crm-container">
+  <div style="margin-bottom: 16px;">
+    <a href="/companies" style="color: var(--crm-text-dim); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;">← Back to Dashboard</a>
+  </div>
 
-<h1>Dunder Mifflin</h1>
+  <div style="background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: 16px; padding: 32px; display: flex; justify-content: space-between; align-items: flex-start;">
+    <div>
+      <h1 style="font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -0.025em;"><%= @company.name %></h1>
+      <div style="margin-top: 8px; color: var(--crm-text-dim); font-size: 16px; display: flex; gap: 16px;">
+        <span>📍 <%= @company.city %>, <%= @company.state %></span>
+        <% if @company.url.present? %>
+          <span>🔗 <a href="<%= @company.url %>" target="_blank" style="color: var(--crm-primary); text-decoration: none;"><%= @company.url.sub(/^https?:\/\//, '') %></a></span>
+        <% end %>
+      </div>
+    </div>
+    <span class="badge" style="padding: 6px 12px; font-size: 12px;">Active Account</span>
+  </div>
 
-<h2>Scranton, PA</h2>
+  <div style="font-size: 18px; font-weight: 700; margin: 40px 0 20px 0; display: flex; justify-content: space-between; align-items: center;">
+    Contacts at <%= @company.name %>
+    <a href="/contacts/new" class="btn-primary" style="padding: 8px 16px; font-size: 14px;">+ Add Contact</a>
+  </div>
 
-<h3>Contacts</h3>
-
-<ul>
-  <li>Michael Scott</li>
-  <li>Dwight Schrute</li>
-</ul>
-
-<p>
-  <a href="">New Contact</a>
-</p>
-
-<p>
-  <a href="">Back to All Companies</a>
-</p>
+  <% if @contacts.any? %>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
+      <% for contact in @contacts %>
+        <a href="/contacts/<%= contact.id %>" style="text-decoration: none; color: inherit; background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: 12px; padding: 20px; transition: transform 0.2s;">
+          <span style="font-weight: 600; font-size: 18px; margin-bottom: 4px; display: block;"><%= contact.first_name %> <%= contact.last_name %></span>
+          <span style="font-size: 14px; color: var(--crm-text-dim); display: block; margin-bottom: 2px;">📧 <%= contact.email %></span>
+          <span style="font-size: 14px; color: var(--crm-text-dim); display: block;">📱 <%= contact.phone_number %></span>
+        </a>
+      <% end %>
+    </div>
+  <% else %>
+    <div style="color: var(--crm-text-dim); font-style: italic; background: rgba(30, 41, 59, 0.5); padding: 20px; border-radius: 12px; border: 1px dashed var(--crm-border); text-align: center;">
+      No contacts recorded for this organization.
+    </div>
+  <% end %>
+</div>

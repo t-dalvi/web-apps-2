@@ -24,6 +24,27 @@ anthropic["state"] = "CA"
 anthropic["url"] = "https://anthropic.com"
 anthropic.save
 
+google = Company.new
+google["name"] = "Google"
+google["city"] = "Mountain View"
+google["state"] = "CA"
+google["url"] = "https://google.com"
+google.save
+
+microsoft = Company.new
+microsoft["name"] = "Microsoft"
+microsoft["city"] = "Redmond"
+microsoft["state"] = "WA"
+microsoft["url"] = "https://microsoft.com"
+microsoft.save
+
+meta = Company.new
+meta["name"] = "Meta"
+meta["city"] = "Menlo Park"
+meta["state"] = "CA"
+meta["url"] = "https://meta.com"
+meta.save
+
 # Create contacts
 
 tim = Contact.new

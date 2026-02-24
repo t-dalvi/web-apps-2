@@ -1,6 +1,31 @@
-<h1>New Post</h1>
+<div class="crm-container" style="max-width: 600px;">
+  <div style="margin-bottom: 32px; text-align: center;">
+    <h1 style="font-size: 32px; font-weight: 800; margin: 0; letter-spacing: -0.025em;">Share Update</h1>
+    <p style="color: var(--crm-text-dim); margin-top: 8px;">Post an insight or update to the network feed.</p>
+  </div>
 
-<form action="/posts" method="post">
-  <%# add form fields %>
-  <button>Submit</button>
-</form>
+  <div style="background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: 16px; padding: 32px;">
+    <form action="/posts" method="post">
+      <div style="margin-bottom: 24px;">
+        <label for="author">Author Name</label>
+        <input type="text" name="author" id="author" placeholder="Your Name" required>
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <label for="image">Image URL</label>
+        <input type="text" name="image" id="image" placeholder="https://images.unsplash.com/..." required>
+        <p style="font-size: 11px; color: var(--crm-text-dim); margin-top: 4px;">Paste a link from Unsplash for a high-quality visual.</p>
+      </div>
+
+      <div style="margin-bottom: 32px;">
+        <label for="body">Post Body</label>
+        <textarea name="body" id="body" rows="5" style="background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: 8px; padding: 10px 14px; color: var(--crm-text); font-family: inherit; width: 100%; box-sizing: border-box; margin-top: 6px;" placeholder="What's happening in your network?" required></textarea>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <button type="submit" class="btn-primary" style="flex: 1;">Publish Update</button>
+        <a href="/posts" style="color: var(--crm-text-dim); text-decoration: none; font-size: 14px; font-weight: 600;">Discard</a>
+      </div>
+    </form>
+  </div>
+</div>
